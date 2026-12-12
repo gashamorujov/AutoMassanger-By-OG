@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  whatsapp-bot:
+    build: .
+    container_name: whatsapp-bulk-bot
+    restart: unless-stopped
+    environment:
+      - PORT=${PORT:-3000}
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    volumes:
+      # Bind-mount source so auto-update (git pull) works in realtime
+      - .:/app
+      - /app/node_modules
+      - ./sessions:/app/sessions
+      - ./temp:/app/temp
+      - ./data:/app/data
